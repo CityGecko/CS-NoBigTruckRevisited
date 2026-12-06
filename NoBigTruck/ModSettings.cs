@@ -8,13 +8,24 @@ using ColossalFramework.IO;
 namespace NoBigTruck
 {
     /// <summary>
-    /// Mod settings (language, last "what's new" version, detailed logging) via AlgernonCommons.
+    /// Mod settings (language, last "what's new" version, detailed logging, redirect option) via AlgernonCommons.
     /// The rules are stored separately in NoBigTruck.xml (see <see cref="RuleSettings"/>).
     /// </summary>
     [XmlRoot("NoBigTruckRevisited")]
     public sealed class ModSettings : SettingsXMLBase
     {
         private static string SettingsFile => Path.Combine(DataLocation.localApplicationData, "NoBigTruckRevisited-Settings.xml");
+
+        /// <summary>
+        /// Gets or sets a value indicating whether large trucks with raw materials or intermediate products are also
+        /// refused when they look for a new target on their way (2.1). Off: they still deliver, only goods and luxury
+        /// products are refused as in 2.0.
+        /// </summary>
+        [XmlIgnore]
+        internal static bool RefuseRawRedirects { get; set; } = false;
+
+        [XmlElement("RefuseRawMaterialRedirects")]
+        public bool XmlRefuseRawRedirects { get => RefuseRawRedirects; set => RefuseRawRedirects = value; }
 
         internal static void Load() => XMLFileUtils.Load<ModSettings>(SettingsFile);
 

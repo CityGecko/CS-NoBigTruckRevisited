@@ -38,6 +38,9 @@ namespace NoBigTruck
                     HarmonyLib.AccessTools.Method(typeof(IndustrialBuildingAI), nameof(IndustrialBuildingAI.StartTransfer)),
                     HarmonyLib.AccessTools.Method(typeof(IndustrialExtractorAI), nameof(IndustrialExtractorAI.StartTransfer)),
                     HarmonyLib.AccessTools.Method(typeof(WarehouseAI), nameof(WarehouseAI.StartTransfer)),
+                    HarmonyLib.AccessTools.Method(typeof(WarehouseStationAI), nameof(WarehouseStationAI.StartTransfer)),
+                    HarmonyLib.AccessTools.Method(typeof(ExtractingFacilityAI), nameof(ExtractingFacilityAI.StartTransfer)),
+                    HarmonyLib.AccessTools.Method(typeof(ProcessingFacilityAI), nameof(ProcessingFacilityAI.StartTransfer)),
                     HarmonyLib.AccessTools.Method(typeof(OutsideConnectionAI), "StartConnectionTransferImpl"),
                     HarmonyLib.AccessTools.Method(typeof(CargoTruckAI), nameof(CargoTruckAI.ChangeVehicleType), new[] { typeof(VehicleInfo), typeof(ushort), typeof(Vehicle).MakeByRefType(), typeof(PathUnit.Position), typeof(uint) }),
                 };

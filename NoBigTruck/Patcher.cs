@@ -26,7 +26,11 @@ namespace NoBigTruck
             Transpile(harmony, typeof(IndustrialBuildingAI), nameof(IndustrialBuildingAI.StartTransfer), null, transfer);
             Transpile(harmony, typeof(IndustrialExtractorAI), nameof(IndustrialExtractorAI.StartTransfer), null, transfer);
             Transpile(harmony, typeof(OutsideConnectionAI), "StartConnectionTransferImpl", null, transfer);
-            Transpile(harmony, typeof(WarehouseAI), nameof(WarehouseAI.StartTransfer), null, Method(typeof(Patches), nameof(Patches.WarehouseAI_StartTransfer_Transpiler)));
+            var warehouse = Method(typeof(Patches), nameof(Patches.WarehouseAI_StartTransfer_Transpiler));
+            Transpile(harmony, typeof(WarehouseAI), nameof(WarehouseAI.StartTransfer), null, warehouse);
+            Transpile(harmony, typeof(WarehouseStationAI), nameof(WarehouseStationAI.StartTransfer), null, warehouse);
+            Transpile(harmony, typeof(ExtractingFacilityAI), nameof(ExtractingFacilityAI.StartTransfer), null, warehouse);
+            Transpile(harmony, typeof(ProcessingFacilityAI), nameof(ProcessingFacilityAI.StartTransfer), null, warehouse);
             Transpile(harmony, typeof(CargoTruckAI), nameof(CargoTruckAI.ChangeVehicleType),
                 new[] { typeof(VehicleInfo), typeof(ushort), typeof(Vehicle).MakeByRefType(), typeof(PathUnit.Position), typeof(uint) },
                 Method(typeof(Patches), nameof(Patches.CargoTruckAI_ChangeVehicleType_Transpiler)));
@@ -39,6 +43,9 @@ namespace NoBigTruck
             Dispatch(harmony, typeof(IndustrialBuildingAI), nameof(IndustrialBuildingAI.StartTransfer));
             Dispatch(harmony, typeof(IndustrialExtractorAI), nameof(IndustrialExtractorAI.StartTransfer));
             Dispatch(harmony, typeof(WarehouseAI), nameof(WarehouseAI.StartTransfer));
+            Dispatch(harmony, typeof(WarehouseStationAI), nameof(WarehouseStationAI.StartTransfer));
+            Dispatch(harmony, typeof(ExtractingFacilityAI), nameof(ExtractingFacilityAI.StartTransfer));
+            Dispatch(harmony, typeof(ProcessingFacilityAI), nameof(ProcessingFacilityAI.StartTransfer));
             Dispatch(harmony, typeof(OutsideConnectionAI), "StartConnectionTransferImpl");
 
             // Advanced Vehicle Options: refresh the cache when "Large Vehicle" is ticked, and let AVO show that checkbox.
@@ -55,7 +62,7 @@ namespace NoBigTruck
             }
 
             if (Plugins.IsVehicleSelectorEnabled)
-                Logging.KeyMessage("Vehicle Selector is enabled - vehicle selection is left to Vehicle Selector except for outside connections");
+                Logging.KeyMessage("Vehicle Selector is enabled - vehicle selection is left to Vehicle Selector except for outside connections and warehouse stations");
 
             Logging.KeyMessage("Harmony patches: ", applied, " applied, ", failed, " failed");
         }

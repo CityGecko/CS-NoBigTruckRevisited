@@ -5,6 +5,33 @@ Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=384646330
 
 **AI Disclaimer:** With release of No Big Truck Revisited 2.0.0, parts of this mod have been co-authored by Anthropic Claude. All commits are reviewed, confirmed and tested by myself on my own machine/in my local environment.
 
+## 2.1.0 (in development, not released)
+
+**New delivery relations** (plan: `docs/PLAN-2.1-weitere-Zonen.md`)
+- New target type Zoned industry (specialized and generic): raw materials and intermediate products
+  (ore, oil, logs, grain, coal, petrol, lumber, food and the Industries DLC products) come from small trucks only.
+  Off in existing rules; tick it per rule. Tip: combine it with "check target building's size".
+- New source type Industry area: extraction, processing and unique factories of the Industries DLC.
+  Rules that had all three source types get it automatically (once, without asking), so Luxury Products
+  to shops are filtered as well. Warehouses of the Industries DLC stay in the source type Warehouse.
+- Luxury Products (Industries DLC) to shops are filtered like goods.
+- Not a target: warehouses and the buildings of the Industries DLC (large lots, high throughput).
+  Fish (Sunset Harbor) and the service points of pedestrian areas are not affected.
+- Warehouses with their own cargo station (WarehouseStationAI) are covered as well.
+- Rule file `NoBigTruck.xml` now has `Version="2"`; files without a version are converted once.
+
+**Redirects**
+- Large trucks with goods or luxury products that look for a new target on their way are refused as in 2.0.
+- Large trucks with raw materials or intermediate products still deliver by default (supply first);
+  new option "Also refuse large trucks with raw materials on their way".
+
+**Hints**
+- Options page: hint that the raw material classes need trucks marked as "Large Vehicle" in Advanced Vehicle
+  Options and small trucks; `output_log.txt` names every vehicle class in which all trucks are large.
+- Vehicle Selector: as before, it chooses the vehicles where it patches (zoned industry, extractors, warehouses,
+  extraction and processing); No Big Truck still filters outside connections and warehouse stations.
+- Harmony patches: `19 applied, 0 failed` (17 without Advanced Vehicle Options).
+
 ## 2.0.0 (2026-11-26, Steam Workshop 3846463309)
 
 **New base**

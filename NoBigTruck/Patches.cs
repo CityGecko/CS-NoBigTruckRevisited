@@ -44,9 +44,12 @@ namespace NoBigTruck
                     yield return instruction;
             }
         }
+        // Warehouses, warehouse stations (2.1) and the extraction/processing buildings of the Industries DLC (2.1, incl.
+        // unique factories): all call WarehouseAI.GetTransferVehicleService with (buildingID, data, material, offer).
+        // Vehicle Selector chooses the vehicles of all of them except warehouse stations; there No Big Truck stays out.
         public static IEnumerable<CodeInstruction> WarehouseAI_StartTransfer_Transpiler(MethodBase original, ILGenerator generator, IEnumerable<CodeInstruction> instructions)
         {
-            if (Plugins.IsVehicleSelectorEnabled)
+            if (Plugins.IsVehicleSelectorEnabled && original.DeclaringType != typeof(WarehouseStationAI))
             {
                 foreach (var instruction in instructions)
                     yield return instruction;
@@ -96,6 +99,8 @@ namespace NoBigTruck
         // gets a new target here - no vehicle is selected, so the GetRandomVehicleInfo patches never see it.
         // Large vehicles must not be sent to buildings covered by a rule: the target is refused, the truck keeps
         // waiting and, as in vanilla when no target is found, returns with its load after a short time.
+        // 2.1: goods and luxury products are always refused; raw materials and intermediate products only with the
+        // option "refuse redirects of raw materials" - by default such a truck still delivers (supply first).
         // No new offer is added here on purpose: this runs inside TransferManager's matching loop.
         // Not applied while a building dispatches a NEW truck (see DispatchPrefix): there the vehicle selection
         // (No Big Truck, or Vehicle Selector which takes precedence) has already decided.
@@ -104,7 +109,10 @@ namespace NoBigTruck
             if (dispatchDepth > 0)
                 return true;
 
-            if (material != TransferManager.TransferReason.Goods || material != (TransferManager.TransferReason)data.m_transferType || (data.m_flags & Vehicle.Flags.WaitingTarget) == 0)
+            if (material != (TransferManager.TransferReason)data.m_transferType || (data.m_flags & Vehicle.Flags.WaitingTarget) == 0)
+                return true;
+
+            if (!Manager.IsIndustryCargo(material) || (!Manager.IsFinishedGoods(material) && !ModSettings.RefuseRawRedirects))
                 return true;
 
             var info = data.Info;
@@ -114,8 +122,9 @@ namespace NoBigTruck
             return !Manager.IsRestrictedTarget(data.m_sourceBuilding, offer.Building);
         }
 
-        // > 0 while IndustrialBuildingAI/IndustrialExtractorAI/WarehouseAI.StartTransfer or
-        // OutsideConnectionAI.StartConnectionTransferImpl runs, i.e. while a building creates and sends a new truck.
+        // > 0 while IndustrialBuildingAI/IndustrialExtractorAI/WarehouseAI/WarehouseStationAI/ExtractingFacilityAI/
+        // ProcessingFacilityAI.StartTransfer or OutsideConnectionAI.StartConnectionTransferImpl runs, i.e. while a
+        // building creates and sends a new truck.
         [ThreadStatic]
         private static int dispatchDepth;
 

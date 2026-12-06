@@ -10,13 +10,14 @@ using UnityEngine;
 namespace NoBigTruck
 {
     /// <summary>
-    /// Options page: language selection and the rule list. Each rule is a group with checkboxes for the source and
-    /// target building types, "check target size" and the maximum lot size. Every change is saved immediately.
+    /// Options page: language selection, the redirect option and the rule list. Each rule is a group with checkboxes for
+    /// the source and target building types, "check target size" and the maximum lot size. Every change is saved
+    /// immediately.
     /// </summary>
     public sealed class OptionsPanel : OptionsPanelBase
     {
         private const float Margin = 5f;
-        private const float RuleHeight = 236f;
+        private const float RuleHeight = 284f;
         private const float RuleGap = 10f;
         private const float Column = 200f;
 
@@ -56,12 +57,29 @@ namespace NoBigTruck
             };
             y += 70f;
 
+            // 2.1: large trucks with raw materials that look for a new target on their way (default: they still deliver).
+            UICheckBox refuseRaw = UICheckBoxes.AddLabelledCheckBox(this, Margin, y, Translations.Translate("REFUSE_RAW_REDIRECTS"), tooltip: Translations.Translate("REFUSE_RAW_REDIRECTS_TOOLTIP"));
+            refuseRaw.isChecked = ModSettings.RefuseRawRedirects;
+            refuseRaw.eventCheckChanged += (c, isChecked) =>
+            {
+                ModSettings.RefuseRawRedirects = isChecked;
+                ModSettings.Save();
+            };
+            y += 34f;
+
             UILabel title = UILabels.AddLabel(this, Margin, y, Translations.Translate("RULES_TITLE"), width - (Margin * 2f), 1.2f);
             y += title.height + 4f;
             UILabel hint = UILabels.AddLabel(this, Margin, y, Translations.Translate("RULES_HINT"), width - (Margin * 2f) - 20f, 0.8f);
             hint.wordWrap = true;
             hint.autoHeight = true;
-            y += hint.height + 10f;
+            y += hint.height + 6f;
+
+            // 2.1: without small trucks of the raw material classes the zoned industry target changes nothing.
+            UILabel industryHint = UILabels.AddLabel(this, Margin, y, Translations.Translate("RULES_HINT_INDUSTRY"), width - (Margin * 2f) - 20f, 0.8f);
+            industryHint.wordWrap = true;
+            industryHint.autoHeight = true;
+            industryHint.textColor = new Color32(255, 200, 90, 255);
+            y += industryHint.height + 10f;
 
             rulesPanel = AddUIComponent<UIScrollablePanel>();
             rulesPanel.relativePosition = new Vector2(Margin, y);
@@ -143,6 +161,8 @@ namespace NoBigTruck
             AddSourceCheckBox(group, rule, x, y, SourceBuildingTypes.Industry, "SOURCE_INDUSTRY");
             AddSourceCheckBox(group, rule, x + Column, y, SourceBuildingTypes.Outside, "SOURCE_OUTSIDE");
             AddSourceCheckBox(group, rule, x + (Column * 2f), y, SourceBuildingTypes.Warehouse, "SOURCE_WAREHOUSE");
+            y += 24f;
+            AddSourceCheckBox(group, rule, x, y, SourceBuildingTypes.IndustryArea, "SOURCE_INDUSTRYAREA", "SOURCE_INDUSTRYAREA_TOOLTIP");
             y += 30f;
 
             UILabels.AddLabel(group, x, y, Translations.Translate("TARGET"), -1f, 0.9f);
@@ -154,6 +174,8 @@ namespace NoBigTruck
             AddTargetCheckBox(group, rule, x, y, TargetBuildingTypes.Leisure, "TARGET_LEISURE", null);
             AddTargetCheckBox(group, rule, x + Column, y, TargetBuildingTypes.Tourist, "TARGET_TOURIST", null);
             AddTargetCheckBox(group, rule, x + (Column * 2f), y, TargetBuildingTypes.WallToWall, "TARGET_WALLTOWALL", "TARGET_WALLTOWALL_TOOLTIP");
+            y += 24f;
+            AddTargetCheckBox(group, rule, x, y, TargetBuildingTypes.Industry, "TARGET_INDUSTRY", "TARGET_INDUSTRY_TOOLTIP");
             y += 32f;
 
             UICheckBox useSize = UICheckBoxes.AddLabelledCheckBox(group, x, y, Translations.Translate("CHECK_SIZE"), tooltip: Translations.Translate("CHECK_SIZE_TOOLTIP"));
@@ -184,9 +206,9 @@ namespace NoBigTruck
             };
         }
 
-        private void AddSourceCheckBox(UIComponent parent, Rule rule, float x, float y, SourceBuildingTypes type, string key)
+        private void AddSourceCheckBox(UIComponent parent, Rule rule, float x, float y, SourceBuildingTypes type, string key, string tooltipKey = null)
         {
-            UICheckBox box = UICheckBoxes.AddLabelledCheckBox(parent, x, y, Translations.Translate(key));
+            UICheckBox box = UICheckBoxes.AddLabelledCheckBox(parent, x, y, Translations.Translate(key), tooltip: tooltipKey == null ? null : Translations.Translate(tooltipKey));
             box.isChecked = (rule.SourceBuildings & type) != 0;
             box.eventCheckChanged += (c, isChecked) =>
             {

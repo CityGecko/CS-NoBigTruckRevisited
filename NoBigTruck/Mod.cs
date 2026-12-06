@@ -24,6 +24,18 @@ namespace NoBigTruck
         {
             new WhatsNewMessage
             {
+                Version = new Version("2.1.0.0"),
+                MessagesAreKeys = true,
+                Messages = new string[]
+                {
+                    "WHATSNEW_2_1_0_1",
+                    "WHATSNEW_2_1_0_2",
+                    "WHATSNEW_2_1_0_3",
+                    "WHATSNEW_2_1_0_4",
+                },
+            },
+            new WhatsNewMessage
+            {
                 Version = new Version("2.0.0.0"),
                 MessagesAreKeys = true,
                 Messages = new string[]

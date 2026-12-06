@@ -88,8 +88,10 @@ function Write-Lines([string]$name, $lines) {
 try {
     # ------------------------------------------------------------ Dekompilieren (nur die benoetigten Typen)
     $csTypes = 'BuildConfig', 'VehicleManager', 'CargoTruckAI', 'IndustrialBuildingAI', 'IndustrialExtractorAI', 'OutsideConnectionAI', 'WarehouseAI',
+        'WarehouseStationAI', 'ExtractingFacilityAI', 'ProcessingFacilityAI', 'CommercialBuildingAI',
         'Vehicle', 'VehicleInfo', 'Building', 'BuildingInfo', 'BuildingManager', 'TransferManager', 'ItemClass', 'DistrictPolicies'
-    $ilTypes = 'VehicleManager', 'CargoTruckAI', 'IndustrialBuildingAI', 'IndustrialExtractorAI', 'OutsideConnectionAI', 'WarehouseAI'
+    $ilTypes = 'VehicleManager', 'CargoTruckAI', 'IndustrialBuildingAI', 'IndustrialExtractorAI', 'OutsideConnectionAI', 'WarehouseAI',
+        'WarehouseStationAI', 'ExtractingFacilityAI', 'ProcessingFacilityAI'
     $cs = @{}; $ilFiles = @{}
     foreach ($t in $csTypes) {
         Write-Host "Dekompiliere $t ..."
@@ -268,6 +270,9 @@ try {
         @('IndustrialExtractorAI', 'StartTransfer', [regex]::Escape("($startParams)"), $false, $grvi, 'StartTransfer_Transpiler: arg1=Quelle, arg4=offer, arg3=material'),
         @('OutsideConnectionAI', 'StartConnectionTransferImpl', [regex]::Escape("($startParams,"), $true, $grvi, 'StartTransfer_Transpiler (statisch): arg0=Quelle, arg3=offer, arg2=material'),
         @('WarehouseAI', 'StartTransfer', [regex]::Escape("($startParams)"), $false, $gtvs, 'WarehouseAI_StartTransfer_Transpiler: arg1=Lager, arg4=offer'),
+        @('WarehouseStationAI', 'StartTransfer', [regex]::Escape("($startParams)"), $false, $gtvs, 'WarehouseAI_StartTransfer_Transpiler (2.1): arg1=Lagerbahnhof, arg4=offer'),
+        @('ExtractingFacilityAI', 'StartTransfer', [regex]::Escape("($startParams)"), $false, $gtvs, 'WarehouseAI_StartTransfer_Transpiler (2.1): arg1=Extraktion, arg4=offer'),
+        @('ProcessingFacilityAI', 'StartTransfer', [regex]::Escape("($startParams)"), $false, $gtvs, 'WarehouseAI_StartTransfer_Transpiler (2.1): arg1=Verarbeitung/Unique Factory, arg4=offer'),
         @('CargoTruckAI', 'ChangeVehicleType', [regex]::Escape('(class VehicleInfo vehicleInfo, uint16 vehicleID, valuetype Vehicle& vehicleData, valuetype PathUnit/Position pathPos, uint32 laneID)'), $true, $grvi, 'CargoTruckAI_ChangeVehicleType_Transpiler: AccessTools mit 5 Parametertypen, ldloc.s 6/7, arg2=vehicleData'),
         @('VehicleManager', 'RefreshTransferVehicles', [regex]::Escape('()'), $false, '', 'Postfix Manager.RefreshTransferVehicles'),
         @('CargoTruckAI', 'StartTransfer', [regex]::Escape('(uint16 vehicleID, valuetype Vehicle& data, valuetype TransferManager/TransferReason material, valuetype TransferManager/TransferOffer offer)'), $false, 'callvirt instance void VehicleAI::SetTarget(uint16, valuetype Vehicle&, uint16)', 'Prefix Patcher.CargoTruckAI_StartTransfer_Prefix (neues Ziel fuer wartenden LKW; Parameternamen vehicleID/data/material/offer muessen gleich bleiben)')
