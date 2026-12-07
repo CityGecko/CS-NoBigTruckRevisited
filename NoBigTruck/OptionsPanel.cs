@@ -65,22 +65,10 @@ namespace NoBigTruck
                 ModSettings.RefuseRawRedirects = isChecked;
                 ModSettings.Save();
             };
-            y += 30f;
+            y += 38f;
 
-            // 2.1 "hard mode": refuse the extra import trucks of Transfer Manager CE/Extended instead of replacing them.
-            UICheckBox refuseImport = UICheckBoxes.AddLabelledCheckBox(this, Margin, y, Translations.Translate("REFUSE_IMPORT_TRUCKS"), textScale: 1f);
-            refuseImport.isChecked = ModSettings.RefuseImportTrucks;
-            refuseImport.eventCheckChanged += (c, isChecked) =>
-            {
-                ModSettings.RefuseImportTrucks = isChecked;
-                ModSettings.Save();
-            };
-            y += 24f;
-            UILabel importWarning = UILabels.AddLabel(this, Margin + 22f, y, Translations.Translate("REFUSE_IMPORT_TRUCKS_WARNING"), width - (Margin * 2f) - 42f, 1f);
-            importWarning.wordWrap = true;
-            importWarning.autoHeight = true;
-            importWarning.textColor = new Color32(255, 200, 90, 255);
-            y += importWarning.height + 12f;
+            if (Plugins.IsTransferManagerEnabled)
+                y = AddTransferManagerOption(y);
 
             UILabel title = UILabels.AddLabel(this, Margin, y, Translations.Translate("RULES_TITLE"), width - (Margin * 2f), 1.2f);
             y += title.height + 4f;
@@ -109,6 +97,33 @@ namespace NoBigTruck
             UIScrollbars.AddScrollbar(this, rulesPanel);
 
             Populate();
+        }
+
+        // 2.1, only shown with Transfer Manager CE/Extended: its "Autofill" adds trucks to importing trains, ships and
+        // planes. By default large ones are replaced by small ones; with this option they are refused ("hard mode").
+        private float AddTransferManagerOption(float y)
+        {
+            UILabel heading = UILabels.AddLabel(this, Margin, y, Translations.Translate("COMPATIBILITY_TITLE"), width - (Margin * 2f), 1.2f);
+            y += heading.height + 4f;
+            UILabel hint = UILabels.AddLabel(this, Margin, y, Translations.Translate("COMPATIBILITY_AUTOFILL_HINT"), width - (Margin * 2f) - 20f, 1f);
+            hint.wordWrap = true;
+            hint.autoHeight = true;
+            y += hint.height + 6f;
+
+            UICheckBox refuseImport = UICheckBoxes.AddLabelledCheckBox(this, Margin, y, Translations.Translate("REFUSE_IMPORT_TRUCKS"), textScale: 1f);
+            refuseImport.isChecked = ModSettings.RefuseImportTrucks;
+            refuseImport.eventCheckChanged += (c, isChecked) =>
+            {
+                ModSettings.RefuseImportTrucks = isChecked;
+                ModSettings.Save();
+            };
+            y += 24f;
+
+            UILabel warning = UILabels.AddLabel(this, Margin + 22f, y, Translations.Translate("REFUSE_IMPORT_TRUCKS_WARNING"), width - (Margin * 2f) - 42f, 1f);
+            warning.wordWrap = true;
+            warning.autoHeight = true;
+            warning.textColor = new Color32(255, 200, 90, 255);
+            return y + warning.height + 14f;
         }
 
         // Rebuilds the rule groups from RuleSettings.Rules.

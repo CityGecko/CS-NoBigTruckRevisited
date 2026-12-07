@@ -144,7 +144,8 @@ NBT-Prefix läuft mit hoher Priorität vor dem des Transfer Managers.
 Test 07.12.2026 mit Abweisen: kein großer Autofill-LKW kam durch, aber abgewiesene bewerben sich immer wieder und
 verbrauchen Anfragen (Läden rund 14 %, Petrol rund 53 %). Entscheidung des Users: **tauschen statt abweisen** (der LKW
 wird an Bord durch einen kleinen ersetzt; gibt es keinen, fährt der große). Abweisen nur mit der Option „Schwerer
-Modus" (Standard aus, mit Warnung auf der Optionsseite). Tausch im Spiel noch zu testen.
+Modus" (Standard aus, mit Warnung). Sie steht im Bereich „Kompatibilität: Transfer Manager", der nur erscheint, wenn
+Transfer Manager CE oder Extended aktiv ist.
 
 ### 4.7 Vehicle Selector (geändert 07.12.2026: Verbesserung in 2.1 vorgezogen)
 

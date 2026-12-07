@@ -7,18 +7,26 @@ using HarmonyLib;
 namespace NoBigTruck
 {
     /// <summary>
-    /// Finds other mods: Advanced Vehicle Options (marks large vehicles) and Vehicle Selector (selects vehicles itself).
+    /// Finds other mods: Advanced Vehicle Options (marks large vehicles), Vehicle Selector (selects vehicles itself) and
+    /// Transfer Manager CE/Extended ("Autofill" adds trucks to importing trains, ships and planes).
     /// </summary>
     internal static class Plugins
     {
         private const ulong AvoWorkshopId = 1548831935ul;
         private const ulong VehicleSelectorWorkshopId = 2882769913ul;
+        private const ulong TransferManagerCEWorkshopId = 2804719780ul;
+        private const ulong TransferManagerExtendedWorkshopId = 3715612005ul;
 
         /// <summary>Gets a value indicating whether Advanced Vehicle Options is enabled (any build, also local ones).</summary>
         internal static bool IsAvoEnabled => IsEnabled(AvoWorkshopId, "AdvancedVehicleOptions", "Advanced Vehicle Options", AccessTools.TypeByName("AdvancedVehicleOptionsUID.GUI.UIOptionPanel"));
 
         /// <summary>Gets a value indicating whether Vehicle Selector is enabled.</summary>
         internal static bool IsVehicleSelectorEnabled => IsEnabled(VehicleSelectorWorkshopId, "VehicleSelector", "Vehicle Selector", null);
+
+        /// <summary>Gets a value indicating whether Transfer Manager CE or Transfer Manager Extended is enabled.</summary>
+        internal static bool IsTransferManagerEnabled =>
+            IsEnabled(TransferManagerCEWorkshopId, "TransferManagerCE", "Transfer Manager CE", null) ||
+            IsEnabled(TransferManagerExtendedWorkshopId, "TransferManagerExtended", "Transfer Manager Extended", null);
 
         // Checks, in this order: workshop ID, assembly (DLL) name, mod name. The DLL name also works for local copies
         // without workshop ID and before the game has created the mod instance (e.g. while No Big Truck is patching).

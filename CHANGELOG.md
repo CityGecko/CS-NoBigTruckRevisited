@@ -27,7 +27,8 @@ Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=384646330
 - Transfer Manager CE and Extended, option "Autofill Importing Cargo Vehicles": the trucks it adds to importing trains,
   ships and planes have no source building and bypassed the rules. They now count as coming from an outside connection:
   a large one is replaced by a small one while still on board, so no delivery is lost.
-  New option "Hard mode: send large import trucks away" (off): they are refused instead, less cargo arrives.
+  New option in the section "Compatibility: Transfer Manager" (only shown if one of the two mods is enabled):
+  "Hard mode" (off) sends them away instead, less cargo arrives.
 
 **Fixed**
 - Trucks marked as "Large Vehicle" no longer drive through each other or through other vehicles: the game sorted them
