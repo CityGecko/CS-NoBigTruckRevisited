@@ -137,6 +137,12 @@ großen Lkw passiert, der **unterwegs** ein neues Ziel sucht (Restladung, Ankunf
 3. Globale Checkbox auf der Optionsseite, Standard aus: „Große Lkw mit Rohstoffen und Zwischenprodukten unterwegs
    ebenfalls abweisen“. Gespeichert in den Mod-Einstellungen, nicht in der Regeldatei.
 
+**Transfer Manager Extended (Workshop 3715612005, geprüft 3.1.41, 07.12.2026):** „Autofill" lädt zusätzliche, zufällig
+gewählte LKW auf importierende Züge, Schiffe und Flugzeuge. Ihr Ziel bekommen sie unterwegs, noch ohne Startgebäude;
+deshalb griff bisher keine Regel. Jetzt zählt das Startgebäude des Zuges/Schiffes/Flugzeugs (Aussenverbindung), und der
+NBT-Prefix läuft mit hoher Priorität vor dem des Transfer Managers. LKW ohne Ziel entfernt der Transfer Manager bei der
+Ankunft selbst. Im Spiel noch zu testen.
+
 ### 4.7 Vehicle Selector (geändert 07.12.2026: Verbesserung in 2.1 vorgezogen)
 
 1. Hat der Spieler für ein Gebäude in Vehicle Selector Fahrzeuge ausgewählt, gilt diese Auswahl – auch große Lkw.
