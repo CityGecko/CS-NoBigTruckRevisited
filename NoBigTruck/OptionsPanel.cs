@@ -58,24 +58,24 @@ namespace NoBigTruck
             y += 70f;
 
             // 2.1: large trucks with raw materials that look for a new target on their way (default: they still deliver).
-            UICheckBox refuseRaw = UICheckBoxes.AddLabelledCheckBox(this, Margin, y, Translations.Translate("REFUSE_RAW_REDIRECTS"), tooltip: Translations.Translate("REFUSE_RAW_REDIRECTS_TOOLTIP"));
+            UICheckBox refuseRaw = UICheckBoxes.AddLabelledCheckBox(this, Margin, y, Translations.Translate("REFUSE_RAW_REDIRECTS"), textScale: 1f, tooltip: Translations.Translate("REFUSE_RAW_REDIRECTS_TOOLTIP"));
             refuseRaw.isChecked = ModSettings.RefuseRawRedirects;
             refuseRaw.eventCheckChanged += (c, isChecked) =>
             {
                 ModSettings.RefuseRawRedirects = isChecked;
                 ModSettings.Save();
             };
-            y += 34f;
+            y += 38f;
 
             UILabel title = UILabels.AddLabel(this, Margin, y, Translations.Translate("RULES_TITLE"), width - (Margin * 2f), 1.2f);
             y += title.height + 4f;
-            UILabel hint = UILabels.AddLabel(this, Margin, y, Translations.Translate("RULES_HINT"), width - (Margin * 2f) - 20f, 0.8f);
+            UILabel hint = UILabels.AddLabel(this, Margin, y, Translations.Translate("RULES_HINT"), width - (Margin * 2f) - 20f, 1f);
             hint.wordWrap = true;
             hint.autoHeight = true;
             y += hint.height + 6f;
 
             // 2.1: without small trucks of the raw material classes the zoned industry target changes nothing.
-            UILabel industryHint = UILabels.AddLabel(this, Margin, y, Translations.Translate("RULES_HINT_INDUSTRY"), width - (Margin * 2f) - 20f, 0.8f);
+            UILabel industryHint = UILabels.AddLabel(this, Margin, y, Translations.Translate("RULES_HINT_INDUSTRY"), width - (Margin * 2f) - 20f, 1f);
             industryHint.wordWrap = true;
             industryHint.autoHeight = true;
             industryHint.textColor = new Color32(255, 200, 90, 255);
