@@ -45,3 +45,4 @@
 "WHATSNEW_2_1_0_2","New source type Industry area (Industries DLC). Rules with all source types get it automatically, so Luxury Products to shops are filtered too.","What's new message (2.1.0). Keep the name Luxury Products (Industries DLC)."
 "WHATSNEW_2_1_0_3","For zoned industry, mark trucks of the raw material classes as ""Large Vehicle"" in Advanced Vehicle Options.","What's new message (2.1.0). Keep the names Advanced Vehicle Options and Large Vehicle."
 "WHATSNEW_2_1_0_4","Large trucks with raw materials that look for a new target on their way still deliver; a new option refuses them as well.","What's new message (2.1.0)."
+"WHATSNEW_2_1_0_5","Trucks marked as Large Vehicle no longer drive through other vehicles.","What's new message (2.1.0)."

@@ -167,7 +167,8 @@ In 2.0 hielt sich NBT bei aktivem Vehicle Selector an Industrie und Lagern ganz 
    `ExtractingFacilityAI`/`ProcessingFacilityAI` → Industriegebiet, `IndustrialBuildingAI`/`IndustrialExtractorAI`
    → Zonen-Industrie). Als Ziel zählt nur Zonen-Industrie.
 5. Vehicle Selector: siehe 4.7.
-6. GameScan: die 3 neuen Ziele in `05_patch_targets.txt`; erwartete Logzeile dann `19 applied` (17 ohne AVO).
+6. GameScan: die 3 neuen Ziele in `05_patch_targets.txt`; erwartete Logzeile dann `23 applied` (21 ohne AVO),
+   inklusive der vier Raster-Patches (Abschnitt 6, Punkt 1).
 
 ## 5. Was AVO liefern muss
 
@@ -194,6 +195,10 @@ das kein Anhänger ist (`isDelivery && !isTrailer`, seit 1.10; vorher nur mit An
    **Entscheidung 06.12.2026: Spielfeld bleibt** (kein eigenes Kennzeichen in AVO). Begründung des Users: seit
    NBT 1.x im Einsatz, bisher keine Probleme gemeldet. Neu erzeugte Lkw sind immer im richtigen Raster; betroffen
    ist beim Umschalten nur, was in dem Moment unterwegs ist. Beim Spieltest nebenbei darauf achten.
+   **Nachtrag 07.12.2026:** Elarpi meldet ineinanderfahrende Lkw (mit Foto). Das Spielfeld bleibt, aber NBT ersetzt es
+   an den vier Stellen, die das Raster wählen (`Vehicle.Spawn`/`Unspawn`, `VehicleAI.SimulationStep`,
+   `VehicleManager.Data.AfterDeserialize`): markierte Strassenfahrzeuge bleiben im normalen Raster. Nur aktiv, wenn
+   alle vier Patches greifen. Im Spiel noch zu testen.
 2. Fehlen kleine Lkw einer Klasse, nimmt NBT wie bisher die großen. Bei Rohstoff-Klassen ist das ohne
    AVO-Zuordnung der Normalfall; Spieler halten das sonst für einen Fehler. Gegenmittel: Pflicht-Hinweis und
    Logzeile (4.4).

@@ -180,6 +180,38 @@ namespace NoBigTruck
             return __exception;
         }
 
+        // The game sorts vehicles with m_isLargeVehicle into the grid for ships and planes (m_vehicleGrid2). The collision
+        // check of road vehicles only searches the normal grid, so trucks marked as "Large Vehicle" in Advanced Vehicle
+        // Options were invisible to other vehicles and drove through each other. Ticking the box while such trucks were
+        // on the road also made the game look for them in the wrong grid.
+        // Replaces the field in the four places that choose the grid; all four must agree, see GridFixActive.
+        public static IEnumerable<CodeInstruction> VehicleGrid_Transpiler(MethodBase original, IEnumerable<CodeInstruction> instructions)
+        {
+            var field = AccessTools.Field(typeof(VehicleInfo), nameof(VehicleInfo.m_isLargeVehicle));
+            var codes = new List<CodeInstruction>(instructions);
+            var replaced = 0;
+            foreach (var code in codes)
+            {
+                if (code.opcode == OpCodes.Ldfld && Equals(code.operand, field))
+                {
+                    code.opcode = OpCodes.Call;
+                    code.operand = AccessTools.Method(typeof(Patches), nameof(UsesLargeGrid));
+                    replaced++;
+                }
+            }
+
+            if (replaced != 1)
+                throw new InvalidOperationException($"{original.DeclaringType}.{original.Name}: m_isLargeVehicle found {replaced} times, expected 1");
+
+            return codes;
+        }
+
+        /// <summary>True once all four grid patches are applied; until then the game's own choice is used everywhere.</summary>
+        public static bool GridFixActive;
+
+        public static bool UsesLargeGrid(VehicleInfo info) =>
+            info.m_isLargeVehicle && !(GridFixActive && info.m_vehicleType == VehicleInfo.VehicleType.Car);
+
         public static bool NBTCheckPrefix(ref bool __result)
         {
             __result = true;

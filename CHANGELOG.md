@@ -27,12 +27,17 @@ Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=384646330
 - Transfer Manager Extended, option "Autofill Importing Cargo Vehicles": the trucks it adds to importing trains,
   ships and planes have no source building and bypassed the rules. They now count as coming from an outside connection.
 
+**Fixed**
+- Trucks marked as "Large Vehicle" no longer drive through each other or through other vehicles: the game sorted them
+  in with ships and planes, where the collision check of road vehicles does not look. Switching the checkbox while
+  such trucks are on the road is safe now as well.
+
 **Hints**
 - Options page: hint that the raw material classes need trucks marked as "Large Vehicle" in Advanced Vehicle
   Options and small trucks; `output_log.txt` names every vehicle class in which all trucks are large.
 - Vehicle Selector: vehicles selected there for a building take precedence. New: buildings without a selection
   follow the No Big Truck rules (in 2.0 No Big Truck did nothing there as soon as Vehicle Selector was enabled).
-- Harmony patches: `19 applied, 0 failed` (17 without Advanced Vehicle Options, one more with Vehicle Selector).
+- Harmony patches: `23 applied, 0 failed` (21 without Advanced Vehicle Options, one more with Vehicle Selector).
 
 ## 2.0.0 (2026-11-26, Steam Workshop 3846463309)
 

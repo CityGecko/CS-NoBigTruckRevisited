@@ -91,7 +91,7 @@ try {
         'WarehouseStationAI', 'ExtractingFacilityAI', 'ProcessingFacilityAI', 'CommercialBuildingAI',
         'Vehicle', 'VehicleInfo', 'Building', 'BuildingInfo', 'BuildingManager', 'TransferManager', 'ItemClass', 'DistrictPolicies'
     $ilTypes = 'VehicleManager', 'CargoTruckAI', 'IndustrialBuildingAI', 'IndustrialExtractorAI', 'OutsideConnectionAI', 'WarehouseAI',
-        'WarehouseStationAI', 'ExtractingFacilityAI', 'ProcessingFacilityAI'
+        'WarehouseStationAI', 'ExtractingFacilityAI', 'ProcessingFacilityAI', 'Vehicle', 'VehicleAI'
     $cs = @{}; $ilFiles = @{}
     foreach ($t in $csTypes) {
         Write-Host "Dekompiliere $t ..."
@@ -275,7 +275,11 @@ try {
         @('ProcessingFacilityAI', 'StartTransfer', [regex]::Escape("($startParams)"), $false, $gtvs, 'WarehouseAI_StartTransfer_Transpiler (2.1): arg1=Verarbeitung/Unique Factory, arg4=offer'),
         @('CargoTruckAI', 'ChangeVehicleType', [regex]::Escape('(class VehicleInfo vehicleInfo, uint16 vehicleID, valuetype Vehicle& vehicleData, valuetype PathUnit/Position pathPos, uint32 laneID)'), $true, $grvi, 'CargoTruckAI_ChangeVehicleType_Transpiler: AccessTools mit 5 Parametertypen, ldloc.s 6/7, arg2=vehicleData'),
         @('VehicleManager', 'RefreshTransferVehicles', [regex]::Escape('()'), $false, '', 'Postfix Manager.RefreshTransferVehicles'),
-        @('CargoTruckAI', 'StartTransfer', [regex]::Escape('(uint16 vehicleID, valuetype Vehicle& data, valuetype TransferManager/TransferReason material, valuetype TransferManager/TransferOffer offer)'), $false, 'callvirt instance void VehicleAI::SetTarget(uint16, valuetype Vehicle&, uint16)', 'Prefix Patcher.CargoTruckAI_StartTransfer_Prefix (neues Ziel fuer wartenden LKW; Parameternamen vehicleID/data/material/offer muessen gleich bleiben)')
+        @('CargoTruckAI', 'StartTransfer', [regex]::Escape('(uint16 vehicleID, valuetype Vehicle& data, valuetype TransferManager/TransferReason material, valuetype TransferManager/TransferOffer offer)'), $false, 'callvirt instance void VehicleAI::SetTarget(uint16, valuetype Vehicle&, uint16)', 'Prefix Patcher.CargoTruckAI_StartTransfer_Prefix (neues Ziel fuer wartenden LKW; Parameternamen vehicleID/data/material/offer muessen gleich bleiben)'),
+        @('Vehicle', 'Spawn', [regex]::Escape('(uint16 vehicleID)'), $false, 'ldfld bool VehicleInfo::m_isLargeVehicle', 'VehicleGrid_Transpiler (2.1): genau 1 x erwartet, alle vier Raster-Stellen noetig'),
+        @('Vehicle', 'Unspawn', [regex]::Escape('(uint16 vehicleID)'), $false, 'ldfld bool VehicleInfo::m_isLargeVehicle', 'VehicleGrid_Transpiler (2.1): genau 1 x erwartet, alle vier Raster-Stellen noetig'),
+        @('VehicleAI', 'SimulationStep', [regex]::Escape('(uint16 vehicleID, valuetype Vehicle& vehicleData, uint16 leaderID, valuetype Vehicle& leaderData, int32 lodPhysics)'), $false, 'ldfld bool VehicleInfo::m_isLargeVehicle', 'VehicleGrid_Transpiler (2.1): genau 1 x erwartet, alle vier Raster-Stellen noetig'),
+        @('VehicleManager', 'AfterDeserialize', [regex]::Escape('(class [ColossalManaged]ColossalFramework.IO.DataSerializer s)'), $false, 'ldfld bool VehicleInfo::m_isLargeVehicle', 'VehicleGrid_Transpiler (2.1): genau 1 x erwartet, alle vier Raster-Stellen noetig')
     )
     $patOut = @()
     foreach ($t in $targets) {

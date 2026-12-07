@@ -48,6 +48,19 @@ namespace NoBigTruck
             Dispatch(harmony, typeof(ProcessingFacilityAI), nameof(ProcessingFacilityAI.StartTransfer));
             Dispatch(harmony, typeof(OutsideConnectionAI), "StartConnectionTransferImpl");
 
+            // Trucks marked as large stay in the grid of the road vehicles, so other vehicles keep their distance.
+            Patches.GridFixActive = false;
+            int appliedBefore = applied;
+            var grid = Method(typeof(Patches), nameof(Patches.VehicleGrid_Transpiler));
+            Transpile(harmony, typeof(Vehicle), nameof(Vehicle.Spawn), new[] { typeof(ushort) }, grid);
+            Transpile(harmony, typeof(Vehicle), nameof(Vehicle.Unspawn), new[] { typeof(ushort) }, grid);
+            Transpile(harmony, typeof(VehicleAI), nameof(VehicleAI.SimulationStep),
+                new[] { typeof(ushort), typeof(Vehicle).MakeByRefType(), typeof(ushort), typeof(Vehicle).MakeByRefType(), typeof(int) }, grid);
+            Transpile(harmony, typeof(VehicleManager.Data), nameof(VehicleManager.Data.AfterDeserialize), null, grid);
+            Patches.GridFixActive = applied - appliedBefore == 4;
+            if (!Patches.GridFixActive)
+                Logging.Error("vehicle grid patches incomplete - trucks marked as large are ignored by other vehicles");
+
             // Advanced Vehicle Options: refresh the cache when "Large Vehicle" is ticked, and let AVO show that checkbox.
             Type avoPanel = AccessTools.TypeByName("AdvancedVehicleOptionsUID.GUI.UIOptionPanel");
             Type avoCompat = AccessTools.TypeByName("AdvancedVehicleOptionsUID.Compatibility.NoBigTruckCompatibilityPatch");
