@@ -117,19 +117,48 @@ namespace NoBigTruck
             if (material != (TransferManager.TransferReason)data.m_transferType || (data.m_flags & Vehicle.Flags.WaitingTarget) == 0)
                 return true;
 
-            if (!Manager.IsIndustryCargo(material) || (!Manager.IsFinishedGoods(material) && !ModSettings.RefuseRawRedirects))
+            if (!Manager.IsIndustryCargo(material))
                 return true;
 
             var info = data.Info;
             if (info == null || !info.m_isLargeVehicle)
                 return true;
 
-            // No source building yet: use the one of the carrying train, ship or plane (the outside connection).
-            ushort source = data.m_sourceBuilding;
-            if (source == 0 && data.m_cargoParent != 0)
-                source = VehicleManager.instance.m_vehicles.m_buffer[data.m_cargoParent].m_sourceBuilding;
+            if (data.m_sourceBuilding == 0 && data.m_cargoParent != 0)
+                return AllowTruckOnBoard(vehicleID, ref data, info, material, offer.Building);
 
-            return !Manager.IsRestrictedTarget(source, offer.Building);
+            if (!Manager.IsFinishedGoods(material) && !ModSettings.RefuseRawRedirects)
+                return true;
+
+            return !Manager.IsRestrictedTarget(data.m_sourceBuilding, offer.Building);
+        }
+
+        // A large Autofill truck of Transfer Manager Extended (see above) gets a target. Its source is the one of the
+        // carrying train, ship or plane (the outside connection). If a rule applies, the truck becomes a small one:
+        // refused trucks apply again and again and use up the buyers' offers (measured: 14 % of the shops' offers).
+        // The truck is still on board: not spawned, without trailers and path, so changing its type is safe.
+        // Without a small truck the large one is used, as for normal deliveries. "Hard mode" refuses instead.
+        private static bool AllowTruckOnBoard(ushort vehicleID, ref Vehicle data, VehicleInfo info, TransferManager.TransferReason material, ushort target)
+        {
+            ushort source = VehicleManager.instance.m_vehicles.m_buffer[data.m_cargoParent].m_sourceBuilding;
+            if (!Manager.IsRestrictedTarget(source, target))
+                return true;
+
+            if (ModSettings.RefuseImportTrucks)
+                return false;
+
+            if ((data.m_flags & Vehicle.Flags.Spawned) != 0 || data.m_trailingVehicle != 0 || data.m_path != 0)
+                return true;
+
+            VehicleInfo small = Manager.GetSmallVehicle(ref SimulationManager.instance.m_randomizer, info.GetService(), info.GetSubService(), info.GetClassLevel(), material);
+            if (small != null && small.m_vehicleAI is CargoTruckAI ai)
+            {
+                data.Info = small;
+                data.m_transferSize = (ushort)Math.Min(data.m_transferSize, ai.m_cargoCapacity);
+                ai.FrameDataUpdated(vehicleID, ref data, ref data.m_frame0);
+            }
+
+            return true;
         }
 
         // > 0 while IndustrialBuildingAI/IndustrialExtractorAI/WarehouseAI/WarehouseStationAI/ExtractingFacilityAI/

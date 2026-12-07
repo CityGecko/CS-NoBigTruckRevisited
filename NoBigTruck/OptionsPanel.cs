@@ -65,7 +65,22 @@ namespace NoBigTruck
                 ModSettings.RefuseRawRedirects = isChecked;
                 ModSettings.Save();
             };
-            y += 38f;
+            y += 30f;
+
+            // 2.1 "hard mode": refuse the extra import trucks of Transfer Manager Extended instead of replacing them.
+            UICheckBox refuseImport = UICheckBoxes.AddLabelledCheckBox(this, Margin, y, Translations.Translate("REFUSE_IMPORT_TRUCKS"), textScale: 1f);
+            refuseImport.isChecked = ModSettings.RefuseImportTrucks;
+            refuseImport.eventCheckChanged += (c, isChecked) =>
+            {
+                ModSettings.RefuseImportTrucks = isChecked;
+                ModSettings.Save();
+            };
+            y += 24f;
+            UILabel importWarning = UILabels.AddLabel(this, Margin + 22f, y, Translations.Translate("REFUSE_IMPORT_TRUCKS_WARNING"), width - (Margin * 2f) - 42f, 1f);
+            importWarning.wordWrap = true;
+            importWarning.autoHeight = true;
+            importWarning.textColor = new Color32(255, 200, 90, 255);
+            y += importWarning.height + 12f;
 
             UILabel title = UILabels.AddLabel(this, Margin, y, Translations.Translate("RULES_TITLE"), width - (Margin * 2f), 1.2f);
             y += title.height + 4f;

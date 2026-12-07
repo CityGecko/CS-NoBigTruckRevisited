@@ -140,8 +140,11 @@ großen Lkw passiert, der **unterwegs** ein neues Ziel sucht (Restladung, Ankunf
 **Transfer Manager Extended (Workshop 3715612005, geprüft 3.1.41, 07.12.2026):** „Autofill" lädt zusätzliche, zufällig
 gewählte LKW auf importierende Züge, Schiffe und Flugzeuge. Ihr Ziel bekommen sie unterwegs, noch ohne Startgebäude;
 deshalb griff bisher keine Regel. Jetzt zählt das Startgebäude des Zuges/Schiffes/Flugzeugs (Aussenverbindung), und der
-NBT-Prefix läuft mit hoher Priorität vor dem des Transfer Managers. LKW ohne Ziel entfernt der Transfer Manager bei der
-Ankunft selbst. Im Spiel noch zu testen.
+NBT-Prefix läuft mit hoher Priorität vor dem des Transfer Managers.
+Test 07.12.2026 mit Abweisen: kein großer Autofill-LKW kam durch, aber abgewiesene bewerben sich immer wieder und
+verbrauchen Anfragen (Läden rund 14 %, Petrol rund 53 %). Entscheidung des Users: **tauschen statt abweisen** (der LKW
+wird an Bord durch einen kleinen ersetzt; gibt es keinen, fährt der große). Abweisen nur mit der Option „Schwerer
+Modus" (Standard aus, mit Warnung auf der Optionsseite). Tausch im Spiel noch zu testen.
 
 ### 4.7 Vehicle Selector (geändert 07.12.2026: Verbesserung in 2.1 vorgezogen)
 
@@ -198,7 +201,7 @@ das kein Anhänger ist (`isDelivery && !isTrailer`, seit 1.10; vorher nur mit An
    **Nachtrag 07.12.2026:** Elarpi meldet ineinanderfahrende Lkw (mit Foto). Das Spielfeld bleibt, aber NBT ersetzt es
    an den vier Stellen, die das Raster wählen (`Vehicle.Spawn`/`Unspawn`, `VehicleAI.SimulationStep`,
    `VehicleManager.Data.AfterDeserialize`): markierte Strassenfahrzeuge bleiben im normalen Raster. Nur aktiv, wenn
-   alle vier Patches greifen. Im Spiel noch zu testen.
+   alle vier Patches greifen. Im Spiel getestet 07.12.2026: LKW halten Abstand, „Invalid list" 780 → 0.
 2. Fehlen kleine Lkw einer Klasse, nimmt NBT wie bisher die großen. Bei Rohstoff-Klassen ist das ohne
    AVO-Zuordnung der Normalfall; Spieler halten das sonst für einen Fehler. Gegenmittel: Pflicht-Hinweis und
    Logzeile (4.4).
