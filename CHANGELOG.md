@@ -24,7 +24,7 @@ Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=384646330
 - Large trucks with goods or luxury products that look for a new target on their way are refused as in 2.0.
 - Large trucks with raw materials or intermediate products still deliver by default (supply first);
   new option "Also refuse large trucks with raw materials on their way".
-- Transfer Manager Extended, option "Autofill Importing Cargo Vehicles": the trucks it adds to importing trains,
+- Transfer Manager CE and Extended, option "Autofill Importing Cargo Vehicles": the trucks it adds to importing trains,
   ships and planes have no source building and bypassed the rules. They now count as coming from an outside connection:
   a large one is replaced by a small one while still on board, so no delivery is lost.
   New option "Hard mode: send large import trucks away" (off): they are refused instead, less cargo arrives.

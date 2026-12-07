@@ -28,7 +28,7 @@ namespace NoBigTruck
         public bool XmlRefuseRawRedirects { get => RefuseRawRedirects; set => RefuseRawRedirects = value; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether large trucks that Transfer Manager Extended adds to importing trains,
+        /// Gets or sets a value indicating whether large trucks that Transfer Manager CE/Extended adds to importing trains,
         /// ships and planes ("Autofill") are refused (2.1, "hard mode"). Off: they are replaced by small trucks.
         /// </summary>
         [XmlIgnore]

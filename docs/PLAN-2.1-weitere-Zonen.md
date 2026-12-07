@@ -137,7 +137,7 @@ großen Lkw passiert, der **unterwegs** ein neues Ziel sucht (Restladung, Ankunf
 3. Globale Checkbox auf der Optionsseite, Standard aus: „Große Lkw mit Rohstoffen und Zwischenprodukten unterwegs
    ebenfalls abweisen“. Gespeichert in den Mod-Einstellungen, nicht in der Regeldatei.
 
-**Transfer Manager Extended (Workshop 3715612005, geprüft 3.1.41, 07.12.2026):** „Autofill" lädt zusätzliche, zufällig
+**Transfer Manager CE und Extended (Workshop 2804719780 und 3715612005, beide 3.1.41, gleicher Code, 07.12.2026):** „Autofill" lädt zusätzliche, zufällig
 gewählte LKW auf importierende Züge, Schiffe und Flugzeuge. Ihr Ziel bekommen sie unterwegs, noch ohne Startgebäude;
 deshalb griff bisher keine Regel. Jetzt zählt das Startgebäude des Zuges/Schiffes/Flugzeugs (Aussenverbindung), und der
 NBT-Prefix läuft mit hoher Priorität vor dem des Transfer Managers.

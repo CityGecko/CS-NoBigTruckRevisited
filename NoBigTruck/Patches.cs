@@ -105,7 +105,7 @@ namespace NoBigTruck
         // No new offer is added here on purpose: this runs inside TransferManager's matching loop.
         // Not applied while a building dispatches a NEW truck (see DispatchPrefix): there the vehicle selection
         // (No Big Truck, or Vehicle Selector which takes precedence) has already decided.
-        // Transfer Manager Extended ("Autofill") adds trucks to importing cargo trains, ships and planes; they get their
+        // Transfer Manager CE/Extended ("Autofill") adds trucks to importing cargo trains, ships and planes; they get their
         // target here while still on board and without a source building. Its prefix sets the target itself and skips
         // the game's method, so this one has to run first.
         [HarmonyPriority(Priority.High)]
@@ -133,7 +133,7 @@ namespace NoBigTruck
             return !Manager.IsRestrictedTarget(data.m_sourceBuilding, offer.Building);
         }
 
-        // A large Autofill truck of Transfer Manager Extended (see above) gets a target. Its source is the one of the
+        // A large Autofill truck of Transfer Manager CE/Extended (see above) gets a target. Its source is the one of the
         // carrying train, ship or plane (the outside connection). If a rule applies, the truck becomes a small one:
         // refused trucks apply again and again and use up the buyers' offers (measured: 14 % of the shops' offers).
         // The truck is still on board: not spawned, without trailers and path, so changing its type is safe.

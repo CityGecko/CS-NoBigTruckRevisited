@@ -67,7 +67,7 @@ namespace NoBigTruck
             };
             y += 30f;
 
-            // 2.1 "hard mode": refuse the extra import trucks of Transfer Manager Extended instead of replacing them.
+            // 2.1 "hard mode": refuse the extra import trucks of Transfer Manager CE/Extended instead of replacing them.
             UICheckBox refuseImport = UICheckBoxes.AddLabelledCheckBox(this, Margin, y, Translations.Translate("REFUSE_IMPORT_TRUCKS"), textScale: 1f);
             refuseImport.isChecked = ModSettings.RefuseImportTrucks;
             refuseImport.eventCheckChanged += (c, isChecked) =>
