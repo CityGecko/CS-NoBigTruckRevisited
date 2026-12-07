@@ -137,24 +137,16 @@ großen Lkw passiert, der **unterwegs** ein neues Ziel sucht (Restladung, Ankunf
 3. Globale Checkbox auf der Optionsseite, Standard aus: „Große Lkw mit Rohstoffen und Zwischenprodukten unterwegs
    ebenfalls abweisen“. Gespeichert in den Mod-Einstellungen, nicht in der Regeldatei.
 
-### 4.7 Vehicle Selector
+### 4.7 Vehicle Selector (geändert 07.12.2026: Verbesserung in 2.1 vorgezogen)
 
-Kein technischer Konflikt: Beide Mods ersetzen denselben Aufruf, NBT lässt die von Vehicle Selector gepatchten
-Methoden deshalb ganz in Ruhe. Die Auswahlregel ist:
+1. Hat der Spieler für ein Gebäude in Vehicle Selector Fahrzeuge ausgewählt, gilt diese Auswahl – auch große Lkw.
+2. Ohne Auswahl ruft Vehicle Selector die Zufallswahl des Spiels auf (`VehicleManager.GetRandomVehicleInfo`). Dort
+   setzt NBT einen Prefix an (nur bei aktivem Vehicle Selector) und wendet seine Regeln an. Die Dispatch-Marker
+   liefern Quelle, Ziel und Gut. Interna von Vehicle Selector werden nicht benutzt.
+3. Außenverbindungen und Lager mit Gleisanschluss: NBT filtert wie ohne Vehicle Selector.
+4. Umleitungen unterwegs: nach 4.6.
 
-1. Gebäude, für die Vehicle Selector die Fahrzeuge wählt (Zonen-Industrie, Zonen-Extraktor, Lager, Extraktion und
-   Verarbeitung im Industries-DLC): NBT greift nicht. Hat der Spieler dort in Vehicle Selector nichts ausgewählt,
-   nimmt das Spiel ein Zufallsfahrzeug – auch einen großen Lkw.
-2. Außenverbindungen und Lager mit Gleisanschluss: NBT filtert weiter.
-3. Umleitungen unterwegs: NBT weist weiter ab (nach 4.6).
-
-Folge für 2.1: Mit Vehicle Selector wirkt das neue Ziel „Zonen-Industrie“ praktisch nur für Importe von außen.
-Wer innerhalb der Stadt kleine Lkw will, wählt sie in Vehicle Selector je Gebäude selbst. Das gehört in die
-Workshop-Beschreibung und in den Pflicht-Hinweis.
-
-Mögliche spätere Verbesserung (nicht 2.1): NBT hängt sich an die Auswahl von Vehicle Selector und filtert nur dann,
-wenn dort für das Gebäude **keine** Liste hinterlegt ist. Vehicle Selector fällt in diesem Fall ohnehin auf das Spiel
-zurück. Nachteil: hängt an Interna von Vehicle Selector.
+In 2.0 hielt sich NBT bei aktivem Vehicle Selector an Industrie und Lagern ganz heraus, auch ohne Auswahl.
 
 ### 4.5 Patches
 

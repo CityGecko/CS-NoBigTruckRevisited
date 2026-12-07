@@ -28,9 +28,9 @@ Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=384646330
 **Hints**
 - Options page: hint that the raw material classes need trucks marked as "Large Vehicle" in Advanced Vehicle
   Options and small trucks; `output_log.txt` names every vehicle class in which all trucks are large.
-- Vehicle Selector: as before, it chooses the vehicles where it patches (zoned industry, extractors, warehouses,
-  extraction and processing); No Big Truck still filters outside connections and warehouse stations.
-- Harmony patches: `19 applied, 0 failed` (17 without Advanced Vehicle Options).
+- Vehicle Selector: vehicles selected there for a building take precedence. New: buildings without a selection
+  follow the No Big Truck rules (in 2.0 No Big Truck did nothing there as soon as Vehicle Selector was enabled).
+- Harmony patches: `19 applied, 0 failed` (17 without Advanced Vehicle Options, one more with Vehicle Selector).
 
 ## 2.0.0 (2026-11-26, Steam Workshop 3846463309)
 

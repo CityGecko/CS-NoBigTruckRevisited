@@ -46,7 +46,8 @@ namespace NoBigTruck
         }
         // Warehouses, warehouse stations (2.1) and the extraction/processing buildings of the Industries DLC (2.1, incl.
         // unique factories): all call WarehouseAI.GetTransferVehicleService with (buildingID, data, material, offer).
-        // Vehicle Selector chooses the vehicles of all of them except warehouse stations; there No Big Truck stays out.
+        // Vehicle Selector replaces the same call in all of them except warehouse stations; there No Big Truck leaves the
+        // code alone and filters in VehicleManager_GetRandomVehicleInfo_Prefix instead.
         public static IEnumerable<CodeInstruction> WarehouseAI_StartTransfer_Transpiler(MethodBase original, ILGenerator generator, IEnumerable<CodeInstruction> instructions)
         {
             if (Plugins.IsVehicleSelectorEnabled && original.DeclaringType != typeof(WarehouseStationAI))
@@ -128,7 +129,39 @@ namespace NoBigTruck
         [ThreadStatic]
         private static int dispatchDepth;
 
-        public static void DispatchPrefix() => dispatchDepth++;
+        // The delivery being dispatched (valid while dispatchDepth == 1).
+        [ThreadStatic]
+        private static ushort dispatchSource;
+        [ThreadStatic]
+        private static ushort dispatchTarget;
+        [ThreadStatic]
+        private static TransferManager.TransferReason dispatchMaterial;
+
+        public static void DispatchPrefix(ushort buildingID, TransferManager.TransferReason material, TransferManager.TransferOffer offer)
+        {
+            if (++dispatchDepth != 1)
+                return;
+
+            dispatchSource = buildingID;
+            dispatchTarget = offer.Building;
+            dispatchMaterial = material;
+        }
+
+        // Only applied while Vehicle Selector is enabled (2.1). Vehicle Selector picks from the player's list for the
+        // building; only without such a list it falls back to the game's random choice, i.e. to this method. So the
+        // player's selection always wins, and without one the No Big Truck rules apply. No Vehicle Selector internals used.
+        public static bool VehicleManager_GetRandomVehicleInfo_Prefix(ref Randomizer r, ItemClass.Service service, ItemClass.SubService subService, ItemClass.Level level, ref VehicleInfo __result)
+        {
+            if (dispatchDepth != 1 || !Manager.IsIndustryCargo(dispatchMaterial) || !Manager.IsRestrictedTarget(dispatchSource, dispatchTarget))
+                return true;
+
+            VehicleInfo small = Manager.GetSmallVehicle(ref r, service, subService, level, dispatchMaterial);
+            if (small == null)
+                return true;
+
+            __result = small;
+            return false;
+        }
 
         // Finalizer: runs also if the original method throws, so the counter cannot get stuck.
         public static Exception DispatchFinalizer(Exception __exception)

@@ -61,8 +61,14 @@ namespace NoBigTruck
                 Prefix(harmony, avoCompat, "IsNBTActive", null, Method(typeof(Patches), nameof(Patches.NBTCheckPrefix)));
             }
 
+            // Vehicle Selector: its selection wins; buildings without a selection are filtered at the game's random choice.
             if (Plugins.IsVehicleSelectorEnabled)
-                Logging.KeyMessage("Vehicle Selector is enabled - vehicle selection is left to Vehicle Selector except for outside connections and warehouse stations");
+            {
+                Prefix(harmony, typeof(VehicleManager), nameof(VehicleManager.GetRandomVehicleInfo),
+                    new[] { typeof(ColossalFramework.Math.Randomizer).MakeByRefType(), typeof(ItemClass.Service), typeof(ItemClass.SubService), typeof(ItemClass.Level) },
+                    Method(typeof(Patches), nameof(Patches.VehicleManager_GetRandomVehicleInfo_Prefix)));
+                Logging.KeyMessage("Vehicle Selector is enabled - its vehicle selection takes precedence, buildings without a selection follow the No Big Truck rules");
+            }
 
             Logging.KeyMessage("Harmony patches: ", applied, " applied, ", failed, " failed");
         }

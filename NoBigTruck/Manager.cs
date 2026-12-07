@@ -127,21 +127,11 @@ namespace NoBigTruck
                 if (CheckRules(sourceBuildingId, targetBuildingId))
 #endif
                 {
-                    var transferIndex = GetTransferIndex(service, subService, level);
-                    var noBigTrucks = GetVehicle(transferIndex);
-
-                    if (noBigTrucks.Any())
-                    {
-                        var selectIndex = r.Int32((uint)noBigTrucks.Count);
-                        selectVehicle = noBigTrucks[selectIndex];
-                    }
-                    else
-                    {
-                        ReportNoSmallVehicles(transferIndex, service, subService, level, material);
+                    selectVehicle = GetSmallVehicle(ref r, service, subService, level, material);
 #if DEBUG
+                    if (selectVehicle == null)
                         log += "No one no big truck";
 #endif
-                    }
                 }
 
                 selectVehicle ??= manager.GetRandomVehicleInfo(ref r, service, subService, level);
@@ -153,6 +143,18 @@ namespace NoBigTruck
             }
             else
                 return manager.GetRandomVehicleInfo(ref r, service, subService, level);
+        }
+
+        /// <summary>Random vehicle of this class that is not marked as large; null (reported once in the log) if there is none.</summary>
+        public static VehicleInfo GetSmallVehicle(ref Randomizer r, ItemClass.Service service, ItemClass.SubService subService, ItemClass.Level level, TransferManager.TransferReason material)
+        {
+            var transferIndex = GetTransferIndex(service, subService, level);
+            var noBigTrucks = GetVehicle(transferIndex);
+            if (noBigTrucks.Count > 0)
+                return noBigTrucks[r.Int32((uint)noBigTrucks.Count)];
+
+            ReportNoSmallVehicles(transferIndex, service, subService, level, material);
+            return null;
         }
 
         // A rule applies, but every vehicle of this class is marked as large: the game's choice (a large one) is used.
