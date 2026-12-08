@@ -186,8 +186,8 @@ namespace NoBigTruck
         }
 
         // Only applied while Vehicle Selector is enabled (2.1). Vehicle Selector picks from the player's list for the
-        // building; only without such a list it falls back to the game's random choice, i.e. to this method. So the
-        // player's selection always wins, and without one the No Big Truck rules apply. No Vehicle Selector internals used.
+        // building (see VehicleSelector_ChooseVehicle_Postfix); only without such a list it falls back to the game's
+        // random choice, i.e. to this method.
         public static bool VehicleManager_GetRandomVehicleInfo_Prefix(ref Randomizer r, ItemClass.Service service, ItemClass.SubService subService, ItemClass.Level level, ref VehicleInfo __result)
         {
             if (dispatchDepth != 1 || !Manager.IsIndustryCargo(dispatchMaterial) || !Manager.IsRestrictedTarget(dispatchSource, dispatchTarget))
@@ -199,6 +199,47 @@ namespace NoBigTruck
 
             __result = small;
             return false;
+        }
+
+        // Reads the player's vehicle list of a building (null = "any vehicle"); set by Patcher, null without Vehicle Selector.
+        internal static VehicleSelectorList GetVehicleSelectorList;
+
+        internal delegate List<VehicleInfo> VehicleSelectorList(ushort buildingID, TransferManager.TransferReason material);
+
+        // Vehicle Selector has picked a large truck from the player's list although a rule applies: take a small one from
+        // the same list. A list with large trucks only is the player's decision and stays as it is.
+        // Background: long lists copied to many buildings are common and made No Big Truck look broken.
+        public static void VehicleSelector_ChooseVehicle_Postfix(ushort buildingID, ref VehicleInfo __result)
+        {
+            if (__result == null || !__result.m_isLargeVehicle || dispatchDepth != 1 || buildingID != dispatchSource || GetVehicleSelectorList == null)
+                return;
+
+            if (!Manager.IsIndustryCargo(dispatchMaterial) || !Manager.IsRestrictedTarget(dispatchSource, dispatchTarget))
+                return;
+
+            List<VehicleInfo> list = GetVehicleSelectorList(buildingID, dispatchMaterial);
+            if (list == null)
+                return;
+
+            int small = 0;
+            foreach (VehicleInfo info in list)
+            {
+                if (info != null && !info.m_isLargeVehicle)
+                    small++;
+            }
+
+            if (small == 0)
+                return;
+
+            int index = SimulationManager.instance.m_randomizer.Int32((uint)small);
+            foreach (VehicleInfo info in list)
+            {
+                if (info != null && !info.m_isLargeVehicle && index-- == 0)
+                {
+                    __result = info;
+                    return;
+                }
+            }
         }
 
         // Finalizer: runs also if the original method throws, so the counter cannot get stuck.

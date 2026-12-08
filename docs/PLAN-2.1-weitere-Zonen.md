@@ -149,10 +149,14 @@ Transfer Manager CE oder Extended aktiv ist.
 
 ### 4.7 Vehicle Selector (geändert 07.12.2026: Verbesserung in 2.1 vorgezogen)
 
-1. Hat der Spieler für ein Gebäude in Vehicle Selector Fahrzeuge ausgewählt, gilt diese Auswahl – auch große Lkw.
+1. Hat der Spieler für ein Gebäude in Vehicle Selector Fahrzeuge ausgewählt, gilt diese Auswahl. Geändert 08.12.2026:
+   Gilt eine Regel, nimmt NBT daraus die kleinen Lkw; stehen nur große in der Liste, bleibt es bei ihnen. Anlass:
+   Elarpis Bericht, 507 von 537 großen Lkw an Läden kamen aus Listen mit 45/48 Lkw an 54 Gebäuden. Technik: Postfix auf
+   `ChooseVehicle` in `StartTransferPatches` und `WarehouseStartTransferPatch` von Vehicle Selector, Liste über
+   `VehicleControl.GetVehicles`. Fehlt etwas davon, hat die Auswahl wie bisher Vorrang.
 2. Ohne Auswahl ruft Vehicle Selector die Zufallswahl des Spiels auf (`VehicleManager.GetRandomVehicleInfo`). Dort
    setzt NBT einen Prefix an (nur bei aktivem Vehicle Selector) und wendet seine Regeln an. Die Dispatch-Marker
-   liefern Quelle, Ziel und Gut. Interna von Vehicle Selector werden nicht benutzt.
+   liefern Quelle, Ziel und Gut.
 3. Außenverbindungen und Lager mit Gleisanschluss: NBT filtert wie ohne Vehicle Selector.
 4. Umleitungen unterwegs: nach 4.6.
 

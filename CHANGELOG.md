@@ -38,9 +38,10 @@ Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=384646330
 **Hints**
 - Options page: hint that the raw material classes need trucks marked as "Large Vehicle" in Advanced Vehicle
   Options and small trucks; `output_log.txt` names every vehicle class in which all trucks are large.
-- Vehicle Selector: vehicles selected there for a building take precedence. New: buildings without a selection
-  follow the No Big Truck rules (in 2.0 No Big Truck did nothing there as soon as Vehicle Selector was enabled).
-- Harmony patches: `23 applied, 0 failed` (21 without Advanced Vehicle Options, one more with Vehicle Selector).
+- Vehicle Selector: buildings without a selection ("any vehicle") follow the No Big Truck rules (in 2.0 No Big Truck did
+  nothing there as soon as Vehicle Selector was enabled). With a selection, the small trucks in it are used where a rule
+  applies; if only large trucks are selected for a building, they keep being used.
+- Harmony patches: `23 applied, 0 failed` (21 without Advanced Vehicle Options, three more with Vehicle Selector).
 
 ## 2.0.0 (2026-11-26, Steam Workshop 3846463309)
 

@@ -34,6 +34,7 @@ namespace NoBigTruck
                     "WHATSNEW_2_1_0_4",
                     "WHATSNEW_2_1_0_5",
                     "WHATSNEW_2_1_0_6",
+                    "WHATSNEW_2_1_0_7",
                 },
             },
             new WhatsNewMessage

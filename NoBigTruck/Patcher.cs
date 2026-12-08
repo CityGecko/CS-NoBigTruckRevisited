@@ -74,13 +74,29 @@ namespace NoBigTruck
                 Prefix(harmony, avoCompat, "IsNBTActive", null, Method(typeof(Patches), nameof(Patches.NBTCheckPrefix)));
             }
 
-            // Vehicle Selector: its selection wins; buildings without a selection are filtered at the game's random choice.
+            // Vehicle Selector: with a selection, its small trucks are preferred (a selection of large trucks only stays);
+            // buildings without a selection are filtered at the game's random choice.
+            Patches.GetVehicleSelectorList = null;
             if (Plugins.IsVehicleSelectorEnabled)
             {
                 Prefix(harmony, typeof(VehicleManager), nameof(VehicleManager.GetRandomVehicleInfo),
                     new[] { typeof(ColossalFramework.Math.Randomizer).MakeByRefType(), typeof(ItemClass.Service), typeof(ItemClass.SubService), typeof(ItemClass.Level) },
                     Method(typeof(Patches), nameof(Patches.VehicleManager_GetRandomVehicleInfo_Prefix)));
-                Logging.KeyMessage("Vehicle Selector is enabled - its vehicle selection takes precedence, buildings without a selection follow the No Big Truck rules");
+
+                MethodInfo getVehicles = AccessTools.Method(Plugins.FindVehicleSelectorType("VehicleControl"), "GetVehicles", new[] { typeof(ushort), typeof(TransferManager.TransferReason) });
+                if (getVehicles != null && getVehicles.ReturnType == typeof(System.Collections.Generic.List<VehicleInfo>))
+                {
+                    Patches.GetVehicleSelectorList = (Patches.VehicleSelectorList)Delegate.CreateDelegate(typeof(Patches.VehicleSelectorList), getVehicles);
+                    var choose = Method(typeof(Patches), nameof(Patches.VehicleSelector_ChooseVehicle_Postfix));
+                    Postfix(harmony, Plugins.FindVehicleSelectorType("StartTransferPatches"), "ChooseVehicle", null, choose);
+                    Postfix(harmony, Plugins.FindVehicleSelectorType("WarehouseStartTransferPatch"), "ChooseVehicle", null, choose);
+                }
+                else
+                {
+                    Logging.Error("Vehicle Selector: vehicle lists not readable - its vehicle selection takes precedence");
+                }
+
+                Logging.KeyMessage("Vehicle Selector is enabled - where a rule applies, small trucks from its selection are used; a selection of large trucks only is kept");
             }
 
             Logging.KeyMessage("Harmony patches: ", applied, " applied, ", failed, " failed");

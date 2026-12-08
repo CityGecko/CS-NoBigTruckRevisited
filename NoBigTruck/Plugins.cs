@@ -28,6 +28,26 @@ namespace NoBigTruck
             IsEnabled(TransferManagerCEWorkshopId, "TransferManagerCE", "Transfer Manager CE", null) ||
             IsEnabled(TransferManagerExtendedWorkshopId, "TransferManagerExtended", "Transfer Manager Extended", null);
 
+        /// <summary>
+        /// Finds a type of Vehicle Selector in the enabled copy (a subscribed and a local copy can be loaded together).
+        /// </summary>
+        internal static Type FindVehicleSelectorType(string name)
+        {
+            foreach (PluginManager.PluginInfo plugin in PluginManager.instance.GetPluginsInfo())
+            {
+                if (!plugin.isEnabled)
+                    continue;
+
+                foreach (System.Reflection.Assembly assembly in plugin.GetAssemblies())
+                {
+                    if (string.Equals(assembly.GetName().Name, "VehicleSelector", StringComparison.OrdinalIgnoreCase))
+                        return assembly.GetType("VehicleSelector." + name, false);
+                }
+            }
+
+            return null;
+        }
+
         // Checks, in this order: workshop ID, assembly (DLL) name, mod name. The DLL name also works for local copies
         // without workshop ID and before the game has created the mod instance (e.g. while No Big Truck is patching).
         private static bool IsEnabled(ulong workshopId, string assemblyName, string namePrefix, Type typeInAssembly)
