@@ -1,0 +1,12 @@
+[b]No Big Truck Revisited 2.1.0[/b]
+[list]
+[*]New target Zoned industry: raw materials come from small trucks only. It is off until you tick it.
+[*]New source Industry area (Industries DLC). Luxury Products to shops are covered as well. Rules with all source types get it automatically.
+[*]Fix: trucks marked as "Large Vehicle" no longer drive through other vehicles.
+[*]Vehicle Selector: No Big Truck now uses the small trucks from your selection. If you selected only large trucks for a building, they keep driving. Buildings without a selection follow your rules.
+[*]Transfer Manager CE and Extended (Autofill): extra large import trucks are swapped for small ones. Optional hard mode: send them away.
+[*]To mark trucks of ore, oil, forestry and farming as large, you need Advanced Vehicle Options 1.11 or newer.
+[/list]
+Your rules are kept.
+
+AI Disclaimer: With release of No Big Truck Revisited 2.0.0, parts of this mod have been co-authored by Anthropic Claude. All commits are reviewed, confirmed and tested by myself on my own machine/in my local environment.

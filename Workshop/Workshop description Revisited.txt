@@ -1,5 +1,5 @@
 [h1]No Big Truck Revisited[/h1]
-Big trucks don't deliver goods to small shops.
+Big trucks don't deliver goods to small shops - and, if you like, no raw materials to small factories.
 
 If you want more realism in which vehicles deliver goods to your shops, this mod helps: only small vans are sent to your small shops, so no more semi-trailers squeezing through narrow streets and making impossible turns.
 
@@ -8,11 +8,12 @@ Continuation of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2069
 [b]Please unsubscribe or disable all other versions of No Big Truck (original, beta, "Temporary Fix") - only one may be active.[/b]
 
 [h2]How it works[/h2]
-The mod looks at the type of the source and the target building of a goods delivery. If both are covered by one of your rules, only vehicles that are NOT marked as "Large Vehicle" in [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1548831935]Advanced Vehicle Options[/url] are used. So the small shop around the corner gets a van instead of a semi-trailer.
+The mod looks at the type of the source and the target building of a delivery. If both are covered by one of your rules, only vehicles that are NOT marked as "Large Vehicle" in [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1548831935]Advanced Vehicle Options[/url] are used. So the small shop around the corner gets a van instead of a semi-trailer.
 
 [b]Sources[/b]
 [list]
 [*]Industry
+[*]Industry area (Industries DLC: extraction, processing, unique factories)
 [*]Warehouse
 [*]Outside connection (incl. cargo stations)
 [/list]
@@ -24,15 +25,26 @@ The mod looks at the type of the source and the target building of a goods deliv
 [*]Leisure Commercial
 [*]Tourist Commercial
 [*]Wall-to-wall Commercial (district specialization of the Plazas & Promenades DLC)
+[*]Zoned industry (specialized and generic) - off until you tick it
 [/list]
 
 The mod does not change savegames and can be enabled or disabled at any time.
 
 [h2]Settings[/h2]
 [list]
-[*]Mark the trucks you consider large in Advanced Vehicle Options (option "Large Vehicle", shown for generic industry trucks with trailer).
+[*]Mark the trucks you consider large in Advanced Vehicle Options (option "Large Vehicle"). For trucks of ore, oil, forestry and farming you need Advanced Vehicle Options 1.11 or newer; older versions show the option only for generic industry trucks.
+[*]Keep some small trucks of every kind. If all trucks of a kind are large, the large ones keep driving.
 [*]In the mod options, set up one or more rules: which source and target types, and optionally the maximum lot size (cells) of the target building.
 [*]Every change is saved immediately and confirmed next to the rule ("Saved at ...").
+[/list]
+
+[h2]New in 2.1[/h2]
+[list]
+[*]New target Zoned industry: raw materials and intermediate products come from small trucks only. Tip: use "Check target building's size", so big factories still get big trucks.
+[*]New source Industry area (Industries DLC). Luxury Products to shops are covered as well.
+[*]Fix: trucks marked as "Large Vehicle" no longer drive through other vehicles.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2882769913]Vehicle Selector[/url]: No Big Truck now uses the small trucks from your selection. If you selected only large trucks for a building, they keep driving. Buildings without a selection follow your rules.
+[*]Transfer Manager CE and Extended, option "Autofill": extra large import trucks are swapped for small ones, no cargo is lost. For a challenge there is a hard mode that sends them away.
 [/list]
 
 [h2]New in 2.0[/h2]
@@ -41,7 +53,6 @@ The mod does not change savegames and can be enabled or disabled at any time.
 [*]New options page with checkboxes and save status, language selection.
 [*]New target type Wall-to-wall.
 [*]Fix: large trucks that look for a new target on their way (rest of a load, arrival by cargo train or ship) are no longer sent to small shops.
-[*]Works together with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2882769913]Vehicle Selector[/url]: where Vehicle Selector chooses the vehicles, it takes precedence; No Big Truck still filters deliveries from outside connections and blocks the redirection of large trucks.
 [*]New technical base (AlgernonCommons) instead of ModsCommon.
 [/list]
 

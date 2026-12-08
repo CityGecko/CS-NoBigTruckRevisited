@@ -5,7 +5,7 @@ Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=384646330
 
 **AI Disclaimer:** With release of No Big Truck Revisited 2.0.0, parts of this mod have been co-authored by Anthropic Claude. All commits are reviewed, confirmed and tested by myself on my own machine/in my local environment.
 
-## 2.1.0 (in development, not released)
+## 2.1.0 (2026-12-09)
 
 **New delivery relations** (plan: `docs/PLAN-2.1-weitere-Zonen.md`)
 - New target type Zoned industry (specialized and generic): raw materials and intermediate products
@@ -37,7 +37,7 @@ Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=384646330
 
 **Hints**
 - Options page: hint that the raw material classes need trucks marked as "Large Vehicle" in Advanced Vehicle
-  Options and small trucks; `output_log.txt` names every vehicle class in which all trucks are large.
+  Options (1.11 or newer shows the option for these classes) and small trucks; `output_log.txt` names every vehicle class in which all trucks are large.
 - Vehicle Selector: buildings without a selection ("any vehicle") follow the No Big Truck rules (in 2.0 No Big Truck did
   nothing there as soon as Vehicle Selector was enabled). With a selection, the small trucks in it are used where a rule
   applies; if only large trucks are selected for a building, they keep being used.
