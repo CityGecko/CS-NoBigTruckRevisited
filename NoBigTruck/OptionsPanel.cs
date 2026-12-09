@@ -19,7 +19,7 @@ namespace NoBigTruck
         private const float Margin = 5f;
         private const float RuleHeight = 284f;
         private const float RuleGap = 10f;
-        private const float Column = 200f;
+        private const float Column = 210f;   // 2.1: +10 so long translated labels keep a gap to the next column
 
         private UIScrollablePanel rulesPanel;
 
