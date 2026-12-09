@@ -46,7 +46,7 @@ The mod does not change savegames and can be enabled or disabled at any time.
 [*]New source Industry area (Industries DLC). Luxury Products to shops are covered as well.
 [*]Fix: trucks marked as "Large Vehicle" no longer drive through other vehicles.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2882769913]Vehicle Selector[/url]: No Big Truck now uses the small trucks from your selection. If you selected only large trucks for a building, they keep driving. Buildings without a selection follow your rules.
-[*]Transfer Manager CE and Extended, option "Autofill": extra large import trucks are swapped for small ones, no cargo is lost. For a challenge there is a hard mode that sends them away.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2804719780]Transfer Manager CE[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3715612005]Transfer Manager Extended[/url], option "Autofill": extra large import trucks are swapped for small ones, no cargo is lost. For a challenge there is a hard mode that sends them away.
 [/list]
 
 [h2]New in 2.0[/h2]

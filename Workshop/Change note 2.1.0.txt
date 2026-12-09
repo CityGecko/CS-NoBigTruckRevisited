@@ -4,7 +4,7 @@
 [*]New source Industry area (Industries DLC). Luxury Products to shops are covered as well. Rules with all source types get it automatically.
 [*]Fix: trucks marked as "Large Vehicle" no longer drive through other vehicles.
 [*]Vehicle Selector: No Big Truck now uses the small trucks from your selection. If you selected only large trucks for a building, they keep driving. Buildings without a selection follow your rules.
-[*]Transfer Manager CE and Extended (Autofill): extra large import trucks are swapped for small ones. Optional hard mode: send them away.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2804719780]Transfer Manager CE[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3715612005]Transfer Manager Extended[/url] (Autofill): extra large import trucks are swapped for small ones. Optional hard mode: send them away.
 [*]To mark trucks of ore, oil, forestry and farming as large, you need Advanced Vehicle Options 1.11 or newer.
 [/list]
 Your rules are kept.
