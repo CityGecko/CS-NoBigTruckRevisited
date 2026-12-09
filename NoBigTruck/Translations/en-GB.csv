@@ -19,7 +19,7 @@
 "MAX_WIDTH","Max buildings width","Label of a number field: maximum lot width of the target building in cells."
 "RULE_TITLE","Rule {0}","Heading of one rule. {0} = number of the rule (1, 2, 3 ...)."
 "DELETE_RULE","Delete rule","Button that deletes this rule."
-"RULES_HINT","Deliveries from the selected source buildings to the selected target buildings use only vehicles that are NOT marked as ""Large Vehicle"" in Advanced Vehicle Options.","Explanation below the rules heading. Keep the names Advanced Vehicle Options and Large Vehicle (option name in AVO)."
+"RULES_HINT","Goods deliveries from the selected source buildings to the selected target buildings use only vehicles that are NOT marked as ""Large Vehicle"" in Advanced Vehicle Options.","Explanation below the rules heading. Keep the names Advanced Vehicle Options and Large Vehicle (option name in AVO)."
 "CHECK_SIZE_TOOLTIP","Apply the rule only to target buildings up to the given lot size (in cells).","Tooltip of the checkbox ""Check target building's size"". Cells = the game's 8 m grid squares."
 "AVO_MISSING","No Big Truck Revisited: Advanced Vehicle Options is not enabled. Vehicles are marked as ""Large Vehicle"" in Advanced Vehicle Options; without it, this mod has nothing to filter.","Notice when the game is loaded without the mod Advanced Vehicle Options. Keep the mod names."
 "WHATSNEW_2_0_0_1","No Big Truck Revisited continues No Big Truck by MacSergey for game version 1.21.","What's new message (shown once after an update). MacSergey is the author of the original mod."
