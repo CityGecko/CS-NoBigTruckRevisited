@@ -1,6 +1,8 @@
 [h1]No Big Truck Revisited[/h1]
 Big trucks don't deliver goods to small shops - and, if you like, no raw materials to small factories.
 
+[img]https://images.steamusercontent.com/ugc/12342440648561475882/C9DEDDDBC4ED78C43B3587B369F67489E967FE26/[/img]
+
 If you want more realism in which vehicles deliver goods to your shops, this mod helps: only small vans are sent to your small shops, so no more semi-trailers squeezing through narrow streets and making impossible turns.
 
 Continuation of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2069057130]No Big Truck[/url] by MacSergey, who no longer actively maintains mods due to time constraints. Updated for game version 1.21.2-f5, including the 1.20/1.21 fixes by Will.
