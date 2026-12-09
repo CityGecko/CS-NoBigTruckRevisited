@@ -37,6 +37,7 @@ Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=384646330
 
 **Hints**
 - Options page: the commercial targets are named "Low commercial", "High commercial" and so on, next to "Zoned industry".
+- Translations: the new texts are machine-translated into all 22 other languages; native speakers can improve them on Crowdin.
 - Options page: hint that the raw material classes need trucks marked as "Large Vehicle" in Advanced Vehicle
   Options (1.11 or newer shows the option for these classes) and small trucks; `output_log.txt` names every vehicle class in which all trucks are large.
 - Vehicle Selector: buildings without a selection ("any vehicle") follow the No Big Truck rules (in 2.0 No Big Truck did
